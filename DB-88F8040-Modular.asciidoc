@@ -68,19 +68,19 @@ setenv ethact egiga1
 
 Get the image from the host:
 ----
-tftpboot 0x3000000 openwrt-armada-88F8040-Image-initramfs
-tftpboot 0x2000000 armada-88F8040.dtb
+tftpboot 0x5000000 openwrt-armada-88F8040-Image-initramfs
+tftpboot 0x1500000 armada-88F8040.dtb
 ----
 
 Set _bootargs_, and boot the image:
 ----
 setenv bootargs $console $mtdparts
-booti 0x3000000 - 0x2000000
+booti 0x5000000 - 0x1500000
 ----
 
 One-liner for the above:
 ----
-tftpboot 0x3000000 openwrt-armada-88F8040-Image-initramfs; tftpboot 0x2000000 armada-88F8040.dtb; setenv bootargs $console $mtdparts; booti 0x3000000 - 0x2000000
+tftpboot 0x5000000 openwrt-armada-88F8040-Image-initramfs; tftpboot 0x1500000 armada-88F8040.dtb; setenv bootargs $console $mtdparts; booti 0x5000000 - 0x1500000
 ----
 
 === USB boot
@@ -107,8 +107,8 @@ mount */dev/sdx1* /mnt
 While in the _OpenWrt_ directory, extract the _roofs_ to the USB and copy kernel and device-tree binary:
 ----
 tar -xzf bin/mvebu64/openwrt-mvebu64-armada-88f8040-db-rootfs.tar.gz -C /mnt
-cp bin/mvebu64/armada-88F8040.dtb /mnt(
-cp bin/mvebu64/openwrt-armada-88F8040-Image /mnt
+cp bin/mvebu64/armada-88F8040.dtb /mnt/
+cp bin/mvebu64/openwrt-armada-88F8040-Image /mnt/
 sync
 umount /mnt
 exit
@@ -120,7 +120,7 @@ Set the environment variables:
 ----
 setenv bootargs_root 'root=/dev/sda1 rw rootwait'
 usb start
-ext4load usb 0:1 $kernel_addr /boot/openwrt-armada-88F8040-Image; ext4load usb 0:1 $fdt_addr /boot/armada-88F8040.dtb
+ext4load usb 0:1 $kernel_addr openwrt-armada-88F8040-Image; ext4load usb 0:1 $fdt_addr armada-88F8040.dtb
 setenv bootargs $console $mtdparts $bootargs_root
 booti $kernel_addr - $fdt_addr
 ----
