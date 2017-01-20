@@ -12,7 +12,7 @@ You can also check a complete list of dependencies link:https://wiki.openwrt.org
 == Kernel
 The kernel we will use is Marvell's LSP, version 16.02 with OpenWrt's patches.
 
-The assumed location for the kernel will be */opt/kernel/linux-marvell*:
+The assumed location for the kernel will be */opt/kernel/openwrt-kernel-prv*:
 ----
 mkdir -p /opt/kernel/
 cd /opt/kernel/
