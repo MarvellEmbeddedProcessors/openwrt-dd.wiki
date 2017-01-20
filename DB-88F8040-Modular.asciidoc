@@ -34,7 +34,7 @@ In the menu, select the following:
     *** Root filesystem images ***
     [x] ext4  --->
 *[x] Advanced configuration options (for developers)  --->*
-    (/opt/kernel/linux-marvell) Use external kernel tree
+    (/opt/kernel/openwrt-kernel-prv) Use external kernel tree
 ----
 TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
 
