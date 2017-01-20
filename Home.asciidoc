@@ -1,0 +1,43 @@
+= Armada 7K/8K OpenWrt DD support
+
+== Prerequisites
+Before we start, make sure you have installed the additional packages required to build the OpenWrt:
+----
+subversion build-essential libncurses5-dev zlib1g-dev gawk git ccache gettext libssl-dev xsltproc file
+----
+Packages should be available for install with your default distribution package manager.
+
+You can also check a complete list of dependencies link:https://wiki.openwrt.org/doc/howto/buildroot.exigence[here].
+
+== Kernel
+The kernel we will use is Marvell's LSP, version 16.02 with OpenWrt's patches.
+
+The assumed location for the kernel will be */opt/kernel/linux-marvell*:
+----
+mkdir -p /opt/kernel/
+cd /opt/kernel/
+git clone https://github.com/MarvellEmbeddedProcessors/linux-marvell -b linux-4.4.8
+----
+
+== OpenWrt
+The version of the OpenWrt is DD, with additional patches for the boards.
+
+The assumed location for the OpenWrt will be */opt/openwrt/openwrt-dd*:
+----
+mkdir -p /opt/openwrt/
+cd /opt/openwrt/
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b armada-8K-development
+----
+
+
+TIP: You may have to need to set the right permission for the working directories:
+----
+sudo chown -R $(whoami):$(id -gn) /opt/kernel/
+sudo chown -R $(whoami):$(id -gn) /opt/openwrt/openwrt-dd/
+----
+
+== Boads
+
+More detailed board specific instructions:
+
+* link:https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F8040-Modular[DB-88F8040-Modular]
