@@ -16,7 +16,7 @@ The assumed location for the kernel will be */opt/kernel/linux-marvell*:
 ----
 mkdir -p /opt/kernel/
 cd /opt/kernel/
-git clone https://github.com/MarvellEmbeddedProcessors/linux-marvell -b linux-4.4.8
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel-prv.git -b linux-4.4.8-devel
 ----
 
 == OpenWrt
