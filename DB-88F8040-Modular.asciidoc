@@ -162,7 +162,7 @@ Set the environment variables:
 ----
 setenv bootargs_root 'root=/dev/sda1 rw rootwait'
 usb start
-ext4load usb 0:1 $kernel_addr openwrt-armada-88F8040-Image; ext4load usb 0:1 $fdt_addr armada-88F8040-db-A.dtb
+ext4load usb 0:1 $kernel_addr boot/openwrt-armada-88F8040-Image; ext4load usb 0:1 $fdt_addr boot/armada-88F8040-db-A.dtb
 setenv extra_params 'mvpp2x.queue_mode=1'
 setenv bootargs $console $mtdparts $bootargs_root $extra_params
 booti $kernel_addr - $fdt_addr
