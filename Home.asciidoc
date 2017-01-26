@@ -15,7 +15,7 @@ The kernel we will use is Marvell's LSP, version 16.02 with OpenWrt's patches.
 The assumed location for the kernel will be */opt/kernel/openwrt-kernel-prv*:
 ----
 mkdir -p /opt/kernel/ && cd /opt/kernel/
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt-17.01-linux-4.4.8
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b 16.12_release
 ----
 
 == OpenWrt
@@ -24,7 +24,7 @@ The version of the OpenWrt is DD, with additional patches for the boards.
 The assumed location for the OpenWrt will be */opt/openwrt/openwrt-dd*:
 ----
 mkdir -p /opt/openwrt/ && cd /opt/openwrt/
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b armada-8K-development
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_16.12_release
 ----
 
 
