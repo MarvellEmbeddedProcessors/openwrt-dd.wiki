@@ -15,7 +15,7 @@ The kernel we will use is Marvell's LSP, version 16.02 with OpenWrt's patches.
 The assumed location for the kernel will be */opt/kernel/openwrt-kernel-prv*:
 ----
 mkdir -p /opt/kernel/ && cd /opt/kernel/
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b 16.12_release
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_16.12_release
 ----
 
 == OpenWrt
