@@ -26,7 +26,7 @@ In the menu, select the following:
 *Target System --->*
     Marvell 64b Boards
 *Target Profile --->*
-    armada DB-88F8040
+    Marvell Armada 8040 DB (DB-88F8040-A1)
 *Target Images  --->*
     [x] ramdisk  --->
     *** Root filesystem archives ***
