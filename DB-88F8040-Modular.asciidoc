@@ -46,6 +46,9 @@ make -j$(($(nproc)+1))
 The binaries will be generated inside of the _bin/mvebu64/_ directory.
 
 == Booting the image
+
+NOTE: A8K has multiple serial interfaces. To connect to the serial console, select the */dev/ttyUSB0*
+
 Once the board is powered on, press any key to get into the _u-boot_ shell.
 
 === TFTP boot
