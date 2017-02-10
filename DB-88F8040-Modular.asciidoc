@@ -164,8 +164,19 @@ Plug the USB to the board, and power it on. Press any key to get into the _u-boo
 Set the environment variables:
 ----
 setenv bootargs_root 'root=/dev/sda1 rw rootwait'
-usb start; ext4load usb 0:1 $kernel_addr boot/openwrt-armada-a8k-8040-db-Image; ext4load usb 0:1 $fdt_addr boot/armada-a8k-8040-db-A.dtb
+setenv image_name 'openwrt-armada-a8k-8040-db-Image'
+setenv fdt_name 'armada-a8k-8040-db-A.dtb'
 setenv extra_params 'mvpp2x.queue_mode=1'
 setenv bootargs $console $mtdparts $bootargs_root $extra_params
-booti $kernel_addr - $fdt_addr
+setenv bootcmd 'usb start; ext2load usb 0:1 $kernel_addr /boot/$image_name; ext2load usb 0:1 $fdt_addr boot/$fdt_name; booti $kernel_addr - $fdt_addr'
+----
+
+To preserve the configuration across the reboot:
+----
+saveenv
+----
+
+Boot the board:
+----
+boot
 ----
