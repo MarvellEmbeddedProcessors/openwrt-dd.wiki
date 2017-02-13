@@ -73,7 +73,7 @@ setenv extra_params 'mvpp2x.queue_mode=1'
 Set the image variables:
 ----
 setenv ramfs_name openwrt-armada-a7k-7040-db-Image-initramfs
-setenv fdt_name armada-7040-db-router.dtb
+setenv fdt_name armada-7040-db-A.dtb
 ----
 
 Set the memory addresses. This may change depending no the number of installed packages:
@@ -163,7 +163,7 @@ While in the _OpenWrt_ directory, extract the _roofs_ to the USB and copy kernel
 ----
 sudo tar -xf bin/mvebu64/openwrt-mvebu64-armada-a7k-7040-db-rootfs.tar.gz -C /mnt
 sudo mkdir -p /mnt/boot
-sudo cp bin/mvebu64/armada-7040-db-router.dtb /mnt/boot/
+sudo cp bin/mvebu64/armada-7040-db-A.dtb /mnt/boot/
 sudo cp bin/mvebu64/openwrt-armada-a7k-7040-db-Image /mnt/boot/
 sync
 sudo umount /mnt
@@ -174,7 +174,7 @@ Plug the USB to the board, and power it on. Press any key to get into the _u-boo
 Set the environment variables:
 ----
 setenv image_name openwrt-armada-a7k-7040-db-Image
-setenv fdt_name armada-7040-db-router.dtb
+setenv fdt_name armada-7040-db-A.dtb
 setenv bootargs_root 'root=/dev/sda1 rw rootwait'
 setenv extra_params 'mvpp2x.queue_mode=1'
 setenv bootargs $console $mtdparts $bootargs_root $extra_params
