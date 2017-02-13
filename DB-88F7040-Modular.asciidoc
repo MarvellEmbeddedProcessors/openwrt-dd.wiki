@@ -29,6 +29,7 @@ In the menu, select the following:
 *[x] Advanced configuration options (for developers)  --->*
     (/opt/kernel/openwrt-kernel) Use external kernel tree
 ----
+
 TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
 
 Build the image with _make_ command. To speed up the build process, you can utilize multiple cores with the following command:
