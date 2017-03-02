@@ -38,7 +38,7 @@ sudo chown -R $(whoami):$(id -gn) /opt/openwrt/openwrt-dd/
 
 In most cases, the (stable) GNU/Linux distribution of your choice should be sufficient for building the OpenWrt image.
 
-However if you are using the testing repositories, bleeding-edge distro or the latest/unstable development packages, you could encounter problems with building the OpenWrt's cross-toolchain and/or compailer.
+However if you are using the testing repositories, bleeding-edge distro or the latest/unstable development packages, you could encounter problems with building the OpenWrt's cross-toolchain and/or compiler.
 
 If this is the case, we advise use of the link:https://www.docker.com/[Docker] container with one of the stable images, e.g _Ubuntu 16.04_
 
