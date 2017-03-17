@@ -110,7 +110,7 @@ boot
 
 === eMMC boot
 Initamfs image will be used for formatting and preparing the eMMC card.
-Boot the image as described link:https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F3720-DDR3/initramfs-boot[here].
+Boot the image as described link:https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F3720-DDR3#initramfs-boot[here].
 
 Once the image is booted, format the eMMC card:
 [subs="quotes"]
