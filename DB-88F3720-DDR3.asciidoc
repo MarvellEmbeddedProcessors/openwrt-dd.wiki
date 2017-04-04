@@ -88,8 +88,8 @@ setenv fdt_name armada-3720-db-sfp.dtb
 
 Set the memory addresses. This may change depending no the number of installed packages:
 ----
-setenv ramfs_addr 0x5000000
-setenv fdt_addr 0x1500000
+setenv ramfs_addr 0x800000
+setenv fdt_addr 0x4000000
 ----
 
 Set the _bootargs_:
