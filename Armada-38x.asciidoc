@@ -1,0 +1,20 @@
+Armada 38x series is supported by the latest _17.02_ kernel release.
+
+In OpenWrt's _menuconfig_, supported boards can be found under:
+
+[subs="quotes"]
+----
+*Target System --->*
+    Marvell Armada 38x
+----
+
+Supported boards:
+
+
+* Marvell Armada 385 DB AP (DB-88F6820-AP)
+* Marvell Armada 385 RD (RD-88F6820-AP)
+* Linksys WRT1200AC (Caiman)
+* Linksys WRT1900ACv2 (Cobra)
+* Linksys WRT3200ACM (Rango)
+* Linksys WRT1900ACS (Shelby)
+* SolidRun ClearFog A1 board
