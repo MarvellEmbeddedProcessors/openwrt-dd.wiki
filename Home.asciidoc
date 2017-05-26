@@ -18,6 +18,8 @@ mkdir -p /opt/kernel/ && cd /opt/kernel/
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.02_release
 ----
 
+TIP: If using *LEDE* distribution, change kernel branch to *lede_17.02_release*
+
 == OpenWrt
 The version of the OpenWrt is DD, with additional patches for the boards.
 
@@ -27,6 +29,20 @@ mkdir -p /opt/openwrt/ && cd /opt/openwrt/
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.02_release
 ----
 
+TIP: You may have to need to set the right permission for the working directories:
+----
+sudo chown -R $(whoami):$(id -gn) /opt/kernel/
+sudo chown -R $(whoami):$(id -gn) /opt/openwrt/openwrt-dd/
+----
+
+== LEDE
+17.02 release also supports LEDE release, with additional patches for the boards.
+
+The assumed location for the LEDE will be */opt/openwrt/openwrt-dd*:
+----
+mkdir -p /opt/openwrt/ && cd /opt/openwrt/
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b lede_17.02_release
+----
 
 TIP: You may have to need to set the right permission for the working directories:
 ----
