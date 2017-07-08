@@ -1,5 +1,8 @@
 = Armada 8K/7K/37xx OpenWrt DD support
 
+WARNING: *compat-wireles* package has been updated recently. +
+Please update both *openwrt-kernel* and *openwrt-dd* repositories to get the latest patches and avoid build failures!
+
 == Prerequisites
 Before we start, make sure you have installed the additional packages required to build the OpenWrt:
 ----
