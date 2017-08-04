@@ -18,7 +18,16 @@ The kernel we will use is Marvell's LSP, version 17.02 with OpenWrt's patches on
 The assumed location for the kernel will be: */opt/kernel/openwrt-kernel*
 ----
 mkdir -p /opt/kernel/ && cd /opt/kernel/
+----
+
+For 17.02 release:
+----
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.02_release
+----
+
+For 17.06 [ development ] release:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.06_development
 ----
 
 TIP: If using *LEDE* distribution, change kernel branch to *lede_17.02_release*
@@ -29,7 +38,16 @@ The version of the OpenWrt is DD, with additional patches for the boards.
 The assumed location for the OpenWrt will be */opt/openwrt/openwrt-dd*:
 ----
 mkdir -p /opt/openwrt/ && cd /opt/openwrt/
+----
+
+For 17.02 release:
+----
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.02_release
+----
+
+For 17.06 [ development ] branch:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.06_development
 ----
 
 TIP: You may have to need to set the right permission for the working directories:
