@@ -65,6 +65,12 @@ setenv ethprime egiga1
 setenv ethact egiga1
 ----
 
+If using a newer version of *u-boot* (17.06.2), set the interface as following:
+----
+setenv ethprime eth3
+setenv ethact eth3
+----
+
 Setup the RSS support for the network driver:
 ----
 setenv extra_params 'mvpp2x.queue_mode=1'
