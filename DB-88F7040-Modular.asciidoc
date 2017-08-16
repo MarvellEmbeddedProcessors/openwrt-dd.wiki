@@ -68,7 +68,7 @@ setenv ethact egiga2
 
 Set the RSS support for the network driver:
 ----
-setenv extra_params 'mvpp2x.queue_mode=1'
+setenv extra_params 'mvpp2x.queue_mode=1; mvpp2x.rss_mode=1
 ----
 
 Set the image variables:
@@ -177,7 +177,7 @@ Set the environment variables:
 setenv image_name openwrt-armada-a7k-7040-db-Image
 setenv fdt_name armada-7040-db-A.dtb
 setenv bootargs_root 'root=/dev/sda1 rw rootwait'
-setenv extra_params 'mvpp2x.queue_mode=1'
+setenv extra_params 'mvpp2x.queue_mode=1; mvpp2x.rss_mode=1'
 setenv bootargs $console $mtdparts $bootargs_root $extra_params
 setenv bootcmd 'usb start; ext2load usb 0:1 $kernel_addr /boot/$image_name; ext2load usb 0:1 $fdt_addr boot/$fdt_name; booti $kernel_addr - $fdt_addr'
 ----
