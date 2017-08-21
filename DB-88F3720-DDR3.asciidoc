@@ -83,7 +83,7 @@ setenv ipaddr 192.168.x.x
 Set the image variables:
 ----
 setenv ramfs_name openwrt-armada-3720-db-Image-initramfs
-setenv fdt_name armada-3720-db-sfp.dtb
+setenv fdt_name armada-3720-db.dtb
 ----
 
 Set the memory addresses. This may change depending no the number of installed packages:
@@ -159,7 +159,7 @@ tar -xf openwrt-mvebu64-armada-3720-db-rootfs.tar
 rm openwrt-mvebu64-armada-3720-db-rootfs.tar
 mkdir boot && cd boot/
 wget http://HOST_IP:8080/openwrt-armada-3720-db-Image
-wget http://HOST_IP:8080/armada-3720-db-sfp.dtb
+wget http://HOST_IP:8080/armada-3720-db.dtb
 cd /
 sync
 umount /mnt
@@ -168,7 +168,7 @@ umount /mnt
 Reboot the board and set _u-boot_ environment:
 ----
 setenv image_name '/boot/openwrt-armada-3720-db-Image'
-setenv fdtfile '/boot/armada-3720-db-sfp.dtb'
+setenv fdtfile '/boot/armada-3720-db.dtb'
 setenv bootcmd 'mmc dev 1; mmc rescan; ext2load mmc 1:1 0x2000000 $image_name;ext2load mmc 1:1 0x1000000 $fdtfile;setenv bootargs $console root=/dev/mmcblk0p1 rw rootwait rootdelay=3; booti 0x2000000 - 0x1000000'
 ----
 
