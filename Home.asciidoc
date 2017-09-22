@@ -1,10 +1,11 @@
-= Armada 8K/7K/37xx OpenWrt DD support
+= Armada 8K/7K/37xx
 
 WARNING: *compat-wireless* package has been updated recently. +
 Please update both *openwrt-kernel* and *openwrt-dd* repositories to get the latest patches and avoid build failures!
 
+
 == Prerequisites
-Before we start, make sure you have installed the additional packages required to build the OpenWrt:
+Before we start, make sure you have installed the additional packages required to build the OpenWrt/LEDE:
 ----
 subversion build-essential libncurses5-dev zlib1g-dev gawk git ccache gettext libssl-dev xsltproc file
 ----
@@ -12,64 +13,98 @@ Packages should be available for the installation with your default distribution
 
 You can also check a complete list of dependencies link:https://wiki.openwrt.org/doc/howto/buildroot.exigence[here].
 
-== Kernel
-The kernel we will use is Marvell's LSP, version 17.02 with OpenWrt's patches on top.
+== Obtaining Kernel
 
-The assumed location for the kernel will be: */opt/kernel/openwrt-kernel*
-----
-mkdir -p /opt/kernel/ && cd /opt/kernel/
-----
+The kernel we will use is Marvell's LSP with additional distribution patches on top of it. +
+Create a kernel directory if it doesn't exist already:
 
-For 17.02 release:
 ----
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.02_release
+mkdir -p /opt/kernel && cd /opt/kernel
 ----
 
-For 17.06 [ development ] release:
+TIP: You may have to need to set the correct permission for the directory:
 ----
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.06_development
-----
-
-TIP: If using *LEDE* distribution, change kernel branch to *lede_17.02_release*
-
-== OpenWrt
-The version of the OpenWrt is DD, with additional patches for the boards.
-
-The assumed location for the OpenWrt will be */opt/openwrt/openwrt-dd*:
-----
-mkdir -p /opt/openwrt/ && cd /opt/openwrt/
+sudo chown -R $(whoami):$(id -gn) /opt/kernel
 ----
 
-For 17.02 release:
+Change working directory:
 ----
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.02_release
-----
-
-For 17.06 [ development ] branch:
-----
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.06_development
+cd /opt/kernel
 ----
 
-TIP: You may have to need to set the right permission for the working directories:
+Choose one of the following commands to obtain kernel depending on the release version/distribution you want to use:
+
+*OpenWrt 17.02 release*:
 ----
-sudo chown -R $(whoami):$(id -gn) /opt/kernel/
-sudo chown -R $(whoami):$(id -gn) /opt/openwrt/openwrt-dd/
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.02_release openwrt-kernel
 ----
 
-== LEDE
-17.02 release also supports LEDE release, with additional patches for the boards.
-
-The assumed location for the LEDE will be */opt/openwrt/openwrt-dd*:
+*OpenWrt 17.06 release*:
 ----
-mkdir -p /opt/openwrt/ && cd /opt/openwrt/
-git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b lede_17.02_release
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.06_release openwrt-kernel
 ----
 
-TIP: You may have to need to set the right permission for the working directories:
+*LEDE 17.02 release*:
 ----
-sudo chown -R $(whoami):$(id -gn) /opt/kernel/
-sudo chown -R $(whoami):$(id -gn) /opt/openwrt/openwrt-dd/
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b lede_17.02_release lede-kernel
 ----
+
+*LEDE 17.06 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b lede_17.06_release lede-kernel
+----
+
+== Get distribution
+
+The assumed working subdirectory will be: */opt/openwrt*
+----
+mkdir -p /opt/openwrt
+----
+
+TIP: You may have to need to set the correct permission for the directory:
+----
+sudo chown -R $(whoami):$(id -gn) /opt/openwrt
+----
+
+Change the working directory:
+----
+cd /opt/openwrt/
+----
+
+=== OpenWrt
+
+Use one of the following commands depending on _OpenWrt_ release you want.
+
+*OpenWrt 17.02 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.02_release openwrt
+----
+
+*OpenWrt 17.06 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.06_release openwrt
+----
+
+=== LEDE
+
+Use one of the following commands depending on _LEDE_ release you want.
+
+*LEDE 17.02 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b lede_17.02_release lede
+----
+
+*LEDE 17.06 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b lede_17.06_release lede
+----
+
+=== Distribution working directory
+
+In the further documentation, _distribution working directory_ will refer to the location where you cloned the repositories. Depending on the choices above, we will assume location for these is either:
+
+* /opt/openwrt/openwrt - For _OpenWrt_ releases
+* /opt/openwrt/lede - For _LEDE_ releases
 
 == Build environment
 
@@ -77,11 +112,5 @@ In most cases, the (stable) GNU/Linux distribution of your choice should be suff
 
 However if you are using the testing repositories, bleeding-edge distro or the latest/unstable development packages, you could encounter problems with building the OpenWrt's cross-toolchain and/or compiler.
 
-If this is the case, we advise use of the link:https://www.docker.com/[Docker] container with one of the stable images, e.g _Ubuntu 16.04_
-
-== Boards
-
-More detailed board specific instructions:
-
-* link:https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F8040-Modular[DB-88F8040-Modular]
-* link:https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F7040-Modular[DB-88F7040-Modular]
+If this is the case, we advise use of the link:https://www.docker.com/[Docker] container with one of the stable images, +
+e.g _Ubuntu 16.04_
