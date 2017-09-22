@@ -1,15 +1,6 @@
-Armada 38x series is supported by the latest _17.02_ kernel release.
-
-In OpenWrt's _menuconfig_, supported boards can be found under:
-
-[subs="quotes"]
-----
-*Target System --->*
-    Marvell Armada 38x
-----
+Armada 38x series is supported by the latest _17.06_ kernel release.
 
 Supported boards:
-
 
 * Marvell Armada 385 DB AP (DB-88F6820-AP)
 * Marvell Armada 385 RD (RD-88F6820-AP)
@@ -18,3 +9,50 @@ Supported boards:
 * Linksys WRT3200ACM (Rango)
 * Linksys WRT1900ACS (Shelby)
 * SolidRun ClearFog A1 board
+
+
+== Image configuration
+
+Go to the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#distribution-working-directory[distribution working directory] and update the packages feeds:
+----
+./scripts/feeds update -a
+./scripts/feeds install -a
+----
+
+Invoke the image configuration dialog:
+----
+make menuconfig
+----
+
+In the menu, select the following:
+
+[subs="quotes"]
+----
+*Target System --->*
+    Marvell Armada 38x
+*Target Profile --->*
+    _select target profile_
+*Target Images  --->*
+    [x] ramdisk  --->
+    *** Root filesystem archives ***
+    [x] tar.gz
+    *** Root filesystem images ***
+    [x] ext4  --->
+*[x] Advanced configuration options (for developers)  --->*
+    () Use external kernel tree
+    (https://github.com/MarvellEmbeddedProcessors/openwrt-kernel.git) Enter git repository to clone
+    (/opt/openwrt/*kernel_dir*) Enter path to local reference repository
+    (*kernel_branch*) Enter git branch to clone
+    [*]     Apply target patches to kernel source
+----
+TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
+
+TIP: Replace *kernel_dir* with the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#obtaining-kernel[distribution kernel directory] and *kernel_branch* with appropriate release version.
+
+Build the image with make command. To speed up the build process, you can utilize multiple cores with the following command:
+
+----
+make -j$(($(nproc)+1))
+----
+
+The binaries will be generated inside of the _bin/mvebu38x/_ directory for the _OpenWrt_ distribution, or _bin/target/mvebu38x/generic_ for the _LEDE_.
