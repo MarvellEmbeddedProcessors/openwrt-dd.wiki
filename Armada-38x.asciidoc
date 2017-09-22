@@ -45,8 +45,6 @@ In the menu, select the following:
     (*kernel_branch*) Enter git branch to clone
     [*]     Apply target patches to kernel source
 ----
-TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
-
 TIP: Replace *kernel_dir* with the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#obtaining-kernel[distribution kernel directory] and *kernel_branch* with appropriate release version.
 
 Build the image with make command. To speed up the build process, you can utilize multiple cores with the following command:
