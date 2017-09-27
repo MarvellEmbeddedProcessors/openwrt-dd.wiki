@@ -44,6 +44,8 @@ The binaries will be generated in:
 
 == Booting the image
 
+TIP: Instruction will assume the _u-boot_ version is *17.06.2* or later. Variables may differ on the older versions.
+
 NOTE: A8K has multiple serial interfaces. To connect to the serial console, select the */dev/ttyUSB0*
 
 Once the board is powered on, press any key to get into the _u-boot_ shell.
@@ -68,13 +70,8 @@ setenv ipaddr 192.168.x.x
 Set the network interface for the second RJ-45 port (CPO_GE/CON57)
 ----
 setenv ethprime egiga1
-setenv ethact egiga1
-----
-
-If using a newer version of *u-boot* (17.06.2), set the interface as following:
-----
-setenv ethprime eth3
-setenv ethact eth3
+setenv netdev egiga1
+setenv ethact mvpp2-2
 ----
 
 Setup the RSS support for the network driver:
@@ -142,11 +139,11 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ----
 
-Format the newly created partition as _ext3_:
+Format the newly created partition as _ext4_:
 
 [subs="quotes"]
 ----
-sudo mkfs.ext3 */dev/sdb1*
+sudo mkfs.ext4 */dev/sdb1*
 ----
 
 Mount the partition on the host:
@@ -174,7 +171,7 @@ setenv image_name 'openwrt-armada-a8k-8040-db-Image'
 setenv fdt_name 'armada-a8k-8040-db-A.dtb'
 setenv extra_params 'mvpp2x.queue_mode=1; mvpp2x.rss_mode=1'
 setenv bootargs $console $mtdparts $bootargs_root $extra_params
-setenv bootcmd 'usb start; ext2load usb 0:1 $kernel_addr /boot/$image_name; ext2load usb 0:1 $fdt_addr boot/$fdt_name; booti $kernel_addr - $fdt_addr'
+setenv bootcmd 'usb start; ext4load usb 0:1 $kernel_addr /boot/$image_name; ext4load usb 0:1 $fdt_addr boot/$fdt_name; booti $kernel_addr - $fdt_addr'
 ----
 
 To preserve the configuration across the reboot:
