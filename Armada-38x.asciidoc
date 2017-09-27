@@ -13,8 +13,9 @@ Supported boards:
 
 == Image configuration
 
-Go to the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#distribution-working-directory[distribution working directory] and update the packages feeds:
+Go to the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#distribution-working-directory[distribution working directory] and update the repository and package feeds:
 ----
+git fetch && git rebase
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 ----
@@ -53,4 +54,8 @@ Build the image with make command. To speed up the build process, you can utiliz
 make -j$(($(nproc)+1))
 ----
 
-The binaries will be generated inside of the _bin/mvebu38x/_ directory for the _OpenWrt_ distribution, or _bin/target/mvebu38x/generic_ for the _LEDE_.
+=== Binary directories
+The binaries will be generated in:
+
+* *bin/mvebu64/* directory for the _OpenWrt_ distribution
+* *bin/target/mvebu64/generic/* for the _LEDE_.
