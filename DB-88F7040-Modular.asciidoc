@@ -1,8 +1,8 @@
 == Image configuration
 
-Go to the _OpenWrt_ directory, and update the packages feeds:
+Go to the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#distribution-working-directory[distribution working directory] and update the repository and package feeds:
 ----
-cd /opt/openwrt/openwrt-dd/
+git fetch && git rebase
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 ----
@@ -29,15 +29,18 @@ In the menu, select the following:
 *[x] Advanced configuration options (for developers)  --->*
     (/opt/kernel/openwrt-kernel) Use external kernel tree
 ----
-
-TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
+TIP: Replace *kernel_dir* with the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#obtaining-kernel[distribution kernel directory] and *kernel_branch* with appropriate release version.
 
 Build the image with _make_ command. To speed up the build process, you can utilize multiple cores with the following command:
 ----
 make -j$(($(nproc)+1))
 ----
 
-The binaries will be generated inside of the _bin/mvebu64/_ directory.
+=== Binary directories
+The binaries will be generated in:
+
+* *bin/mvebu64/* directory for the _OpenWrt_ distribution
+* *bin/target/mvebu64/generic/* for the _LEDE_.
 
 == Booting the image
 
@@ -47,9 +50,11 @@ Once the board is powered on, press any key to get into the _u-boot_ shell.
 
 === Initramfs boot
 
-On the host, setup the _tftp_ server:
+On the host, start the _tftp_ server in the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F7040-Modular/#binary-directories[binaries directory]:
+
+[subs="quotes"]
 ----
-sudo in.tftpd -L -s bin/mvebu64/
+sudo in.tftpd -L -s *(binaries directory)*
 ----
 
 NOTE: The rest of commands are executed from the board.
