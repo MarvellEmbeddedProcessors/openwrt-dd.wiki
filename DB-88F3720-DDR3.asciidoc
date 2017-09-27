@@ -1,8 +1,8 @@
 == Image configuration
 
-Go to the _OpenWrt_ directory, and update the packages feeds:
+Go to the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#distribution-working-directory[distribution working directory] and update the repository and package feeds:
 ----
-cd /opt/openwrt/openwrt-dd/
+git fetch && git rebase
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 ----
@@ -29,8 +29,7 @@ In the menu, select the following:
 *[x] Advanced configuration options (for developers)  --->*
     (/opt/kernel/openwrt-kernel) Use external kernel tree
 ----
-TIP: If the kernel path differs from the one above, replace the *external kernel tree* variable
-
+TIP: Replace *kernel_dir* with the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki#obtaining-kernel[distribution kernel directory] and *kernel_branch* with appropriate release version.
 
 === Utilizing the eMMC card
 All required packages are already included by default. In case of doing a custom configuraition, enable the following packages for MMC support:
@@ -58,7 +57,11 @@ Build the image with make command. To speed up the build process, you can utiliz
 make -j$(($(nproc)+1))
 ----
 
-The binaries will be generated inside of the bin/mvebu64/ directory.
+=== Binary directories
+The binaries will be generated in:
+
+* *bin/mvebu64/* directory for the _OpenWrt_ distribution
+* *bin/target/mvebu64/generic/* for the _LEDE_.
 
 == Booting the image
 
@@ -66,9 +69,11 @@ Once the board is powered on, press any key to get into the u-boot shell.
 
 === Initramfs boot
 
-On the host, setup the _tftp_ server:
+On the host, start the _tftp_ server in the https://github.com/MarvellEmbeddedProcessors/openwrt-dd/wiki/DB-88F3720-DDR3/#binary-directories[binaries directory]:
+
+[subs="quotes"]
 ----
-sudo in.tftpd -L -s bin/mvebu64/
+sudo in.tftpd -L -s *(binaries directory)*
 ----
 
 NOTE: The rest of commands are executed from the board.
