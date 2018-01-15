@@ -44,6 +44,11 @@ git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.06_release openwrt-kernel
 ----
 
+*OpenWrt 17.10 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b openwrt_17.10_release openwrt-kernel
+----
+
 *LEDE 17.02 release*:
 ----
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-kernel.git -b lede_17.02_release lede-kernel
@@ -83,6 +88,11 @@ git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.
 *OpenWrt 17.06 release*:
 ----
 git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.06_release openwrt
+----
+
+*OpenWrt 17.10 release*:
+----
+git clone git@github.com:MarvellEmbeddedProcessors/openwrt-dd.git -b openwrt_17.10_release openwrt
 ----
 
 === LEDE
