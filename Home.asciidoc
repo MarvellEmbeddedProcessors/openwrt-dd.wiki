@@ -13,6 +13,68 @@ Packages should be available for the installation with your default distribution
 
 You can also check a complete list of dependencies link:https://wiki.openwrt.org/doc/howto/buildroot.exigence[here].
 
+=== Bootloader
+*IMPORTANT: In order to provide the full device funtionality, you will have to reflash the _u-boot_ version to match the version of the _OpenWrt_ release you are planning to use.*
+
+For example:
+
+[subs="quotes"]
+----
+_U-Boot 2017.03-*armada-17.10*.1-00489-ge7c0ff4_ for the _OpenWrt *17.10* release_.
+----
+
+To check the current version of _u-boot_ (platform independent), connect the device over serial port and power on the board. You should see the relevant informations in the first few lines:
+[subs="quotes"]
+----
+WTMI-armada-17.10.1-af63f95
+ENTER init_ddrgen
+DDR_TOPOLOGY is 0 :	DDR3, 1CS 512M
+WTMI_CLOCK=3
+
+Fill memory before self refresh...done
+
+Now in Self-refresh Mode
+Restore CAS Read and Write Latency
+Restore termination values to original values
+Exited self-refresh ...
+
+DLL TUNING
+==============
+   DLL 0xc0001050[21:16]: [0,2d,16]
+   DLL 0xc0001050[29:24]: [0,35,1a]
+   DLL 0xc0001054[21:16]: [0,2b,15]
+   DLL 0xc0001054[29:24]: [3,38,1d]
+   DLL 0xc0001074[21:16]: [0,3f,1f]
+   DLL 0xc0001074NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v1.3(release):armada-17.10.3:bc3abfd
+NOTICE:  BL1: Built : 11:49:48, Oct  3 2NOTICE:  BL2: v1.3(release):armada-17.10.3:bc3abfd
+NOTICE:  BL2: Built : 11:49:50, Oct  3 20NOTICE:  BL31: v1.3(release):armada-17.10.3:bc3abfd
+NOTICE:  BL31:
+
+*U-Boot 2017.03-armada-17.10.1-00489-ge7c0ff4* (Oct 03 2017 - 11:49:25 +0000), Build: *a37xx-ga-17.10.1*
+
+Model: Marvell Armada 3720 Development Board DB-88F3720-DDR3-V2
+       CPU    @ 1200 [MHz]
+       L2     @ 800 [MHz]
+       TClock @ 200 [MHz]
+       DDR    @ 750 [MHz]
+DRAM:  512 MiB
+...
+----
+
+Alternatively, press any key to stop the booting procedure, and type version in the _u-boot_ prompt:
+
+[subs="quotes"]
+----
+Marvell>> version
+
+*U-Boot 2017.03-armada-17.10.1-00489-ge7c0ff4* (Oct 03 2017 - 11:49:25 +0000)
+aarch64-linux-gnu-gcc (Linaro GCC 5.3-2016.05) 5.3.1 20160412
+GNU ld (Linaro_Binutils-2016.05) 2.25.0 Linaro 2016_02
+----
+
+Appropriate versions of _u-boot_ can be obtained from _Extranet_.
+
 == Obtaining Kernel
 
 The kernel we will use is Marvell's LSP with additional distribution patches on top of it. +
